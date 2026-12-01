@@ -38,3 +38,27 @@ AdSenseは申請中です。`index.html` のheadにはパブリッシャーID `c
 ## 情報、漏れすぎ。カード（2026-11-23）
 
 `data/games.json`に`jouhou_moresugi`を追加。公開URLは`https://asobeatapps-ops.github.io/jouhou_moresugi/`。`assets/gameplay/jouhou_moresugi.jpg`は実際のオフィス探索画面のCanvasを撮影したものです。既存のゲーム情報、検索・並べ替え・TOP5・API設定・広告枠は変更していません。
+
+## 作品紹介と遊び方（2026-12-01）
+
+`guides/` に公開中の各ゲームの紹介ページを用意しています。ゲーム本体は変更せず、操作方法・見どころ・最初のコツ・記録の取り扱いを説明します。ゲームホームの `#guides` はJavaScriptを使わずに閲覧できます。広告枠の追加はありません。
+
+- 公開作品のID・URL・画像：`data/games.json`（既存の検索・ランキングも使用）
+- 作品ごとの紹介文：`data/guides.json`
+- 静的HTML生成：`scripts/build-guides.py`（Python 3標準ライブラリのみ）
+- 紹介用スタイル：`css/guides.css`
+
+紹介文の更新後は、このリポジトリで以下を実行し、生成されたHTMLも一緒にコミットします。
+
+```sh
+python3 scripts/build-guides.py
+node --test tests/navigation.test.cjs
+```
+
+公式トップの紹介も同時に更新する場合は、隣にチェックアウトしたユーザーサイトのパスを指定します。
+
+```sh
+python3 scripts/build-guides.py --root-site ../root
+```
+
+公開ゲームを追加した場合は `data/guides.json` にも実装で確認した情報を記載してください。未公開作品は紹介しません。紹介ページのゲーム画像は既存のプレイ画面を再利用し、脳内チェッカーのみ既存の紹介画像であることを明記しています。ゲームのルールや保存方法を変更した場合は紹介文も見直してください。
