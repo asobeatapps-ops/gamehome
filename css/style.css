@@ -10,3 +10,29 @@ a.play{display:block;text-align:center;text-decoration:none}
 a.play.ready::after{content:'';position:absolute;inset:0;border-radius:20px}
 .game-card .share{position:relative;z-index:1}
 a.play:focus-visible::after{outline:3px solid var(--purple);outline-offset:-3px}
+
+/* The optional opening beat stays inside the existing hero. */
+.home-intro{position:absolute;z-index:2;right:clamp(18px,9%,100px);bottom:23px}
+.home-intro[hidden],#featured[hidden],#games[hidden]{display:none}
+.intro-trigger{display:flex;align-items:center;gap:8px;min-height:46px;padding:6px 13px;border:1px solid #fff4cf;border-radius:15px;background:#342454;color:#fff4cf;font-size:13px;font-weight:800;box-shadow:0 5px 12px #20123470;animation:intro-drop .42s cubic-bezier(.2,.75,.38,1.15) both}
+.intro-trigger:hover{background:#4d366f}
+.intro-trigger:focus-visible{outline:3px solid #ffe099;outline-offset:3px}
+.intro-icon{font-size:23px;line-height:1}
+.intro-confetti{position:absolute;inset:0;pointer-events:none;visibility:hidden}
+.intro-confetti i{position:absolute;left:50%;top:50%;width:12px;height:8px;border-radius:2px;background:var(--piece,#ffe385);transform:translate(-50%,-50%);opacity:0}
+.intro-confetti i:nth-child(1){--x:-105px;--y:-45px;--piece:#ffc36c}
+.intro-confetti i:nth-child(2){--x:-73px;--y:-90px;--piece:#ff93be}
+.intro-confetti i:nth-child(3){--x:-17px;--y:-105px;--piece:#a8edff}
+.intro-confetti i:nth-child(4){--x:47px;--y:-94px;--piece:#daf7a0}
+.intro-confetti i:nth-child(5){--x:81px;--y:-56px;--piece:#ffc8df}
+.intro-confetti i:nth-child(6){--x:91px;--y:8px;--piece:#ffe385}
+.intro-confetti i:nth-child(7){--x:-92px;--y:9px;--piece:#b8d9ff}
+.intro-confetti i:nth-child(8){--x:28px;--y:-54px;--piece:#fff2d2}
+.is-bursting .intro-trigger{opacity:0;pointer-events:none;animation:none}
+.is-bursting .intro-confetti{visibility:visible}
+.is-bursting .intro-confetti i{animation:intro-pop .48s ease-out both}
+#featured,#games{scroll-margin-top:90px}
+@keyframes intro-drop{from{opacity:0;transform:translateY(-52px) rotate(-12deg)}70%{opacity:1;transform:translateY(4px) rotate(3deg)}to{transform:translateY(0)}}
+@keyframes intro-pop{15%{opacity:1}65%{opacity:1}to{opacity:0;transform:translate(var(--x),var(--y)) rotate(145deg)}}
+@media(max-width:600px){.hero-card:has(.home-intro:not([hidden])){padding-bottom:68px}.home-intro{right:14px;bottom:12px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.intro-trigger,.is-bursting .intro-confetti i{animation:none}}
