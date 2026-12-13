@@ -134,9 +134,19 @@
     "title": "脳内チェッカー",
     "description": "名前を入れるだけで脳内の欲望が丸見え！21種類の称号を集めよう。",
     "genre": "カオス",
-    "image": "https://asobeatapps-ops.github.io/nou_checker/assets/images/ogp.png",
+    "image": "assets/gameplay/nou_checker.jpg",
     "url": "https://asobeatapps-ops.github.io/nou_checker/",
     "releaseDate": "2026-11-25",
+    "status": "published"
+  },
+  {
+    "id": "slime_loop",
+    "title": "スライムが現れた",
+    "description": "「〇げる」にひらがなを一文字。勇者とスライムの予想外な結末を12種類集めよう。",
+    "genre": "言葉遊び",
+    "image": "assets/gameplay/slime_loop.jpg",
+    "url": "https://asobeatapps-ops.github.io/slime_loop/",
+    "releaseDate": "2026-12-05",
     "status": "published"
   }
 ]
